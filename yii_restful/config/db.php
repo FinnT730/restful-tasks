@@ -2,8 +2,8 @@
 
 return [
     'class' => 'yii\db\Connection',
-    'dsn' => 'mysql:host=localhost;dbname=yii2basic',
-    'username' => 'root',
+    'dsn' => 'sqlite:@app/runtime/database.sqlite',
+    'username' => '',
     'password' => '',
     'charset' => 'utf8',
 
