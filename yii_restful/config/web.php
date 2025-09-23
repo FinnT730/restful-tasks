@@ -47,12 +47,28 @@ $config = [
         'db' => $db,
         'urlManager' => [
             'enablePrettyUrl' => true,
-            'enableStrictParsing' => true,
+            'enableStrictParsing' => false,
             'showScriptName' => false,
             'rules' => [
-                ['class' => 'yii\rest\UrlRule', 'controller' => 'group'],
-                ['pattern' => 'tasks/addtask', 'route' => 'task/addtask', 'verb' => 'POST'],
-                ['class' => 'yii\rest\UrlRule', 'controller' => 'task'],
+                [
+                    'class' => 'yii\\rest\\UrlRule',
+                    'controller' => 'group',
+                    'extraPatterns' => [
+                        'GET' => 'index', // Explicitly route GET /groups to actionIndex
+                        'POST addgroup' => 'addgroup',
+                        'OPTIONS addgroup' => 'options',
+                    ],
+                ],
+                [
+                    'class' => 'yii\rest\UrlRule',
+                    'controller' => 'task',
+                    'extraPatterns' => [
+                        'POST completetask' => 'finishtask',
+                        'POST addtask' => 'addtask',
+                        'OPTIONS addtask' => 'options',
+                        'OPTIONS completetask' => 'options',
+                    ],
+                ],
             ],
         ],
         'response' => [
